@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        * {border: 1px solid rgb(87, 87, 87);}
+
+        .wrap{
+            display: flex;
+            justify-content: space-between;
+            background-color: white;
+        }
+        .face>img{
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .name{
+            display: flex;
+            flex-direction: column;
+        }
+
+        .face{width: auto;}
+        .name{width: 80%;}
+        .arrow{width: 10%;}
+
+        .name{
+            justify-content: center;
+        }
+
+        .arrow{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .name{
+            padding-left: 10px;
+        }
+        .name > span{
+            margin-bottom: 10px;
+        }
+
+        
+        .header{
+            width: 85%;
+            margin: 20px auto 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background-color: rgb(47, 45, 62);
+            color: white;
+        }
+
+        .header1{
+            display: flex;
+            align-items: center;
+        }
+
+        .header2{
+            display: flex;
+            align-items:center;
+            position: absolute;
+            right:0;
+        }
+
+        body{
+            width: 450px;
+            margin: 0 auto;
+            background-color: gray;
+        }
+        
+        .main{
+            display: flex;
+        }
+
+        .list{
+            width: 95%;
+        }
+
+        .alphabet{
+            width: 5%;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: center;
+            font-size: 20px;
+            color: blue;
+        }
+
+        .search{
+            width: 90%;
+            text-align: center;
+            background-color: white;
+            color:gray;
+            display: flex;
+            align-items: center;
+            margin: 10px auto;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        .search input{
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .search i{
+            border: none;
+            margin-right: 5px;
+        }
+            
+
+        
+    </style>
+</head>
+<body>
+
+    <div class="header">
+    <div class="header1">
+        <h1>Contacts</h1>
+    </div>
+    <div class="header2">
+        <h1>+</h1>
+    </div>
+</div>
+   
+    <div class="search">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" placeholder="Search">
+</div>
+
+    <div class="main">
+
+        <div class="list"></div>
+
+        <ul class="alphabet">
+            <li>A</li>
+            <li>B</li>
+            <li>C</li>
+            <li>D</li>
+            <li>E</li>
+            <li>F</li>
+            <li>G</li>
+            <li>H</li>
+            <li>I</li>
+            <li>J</li>
+            <li>K</li>
+            <li>L</li>
+            <li>M</li>
+            <li>N</li>
+            <li>O</li>
+            <li>P</li>
+            <li>Q</li>
+            <li>R</li>
+            <li>S</li>
+            <li>T</li>
+            <li>U</li>
+            <li>V</li>
+            <li>W</li>
+            <li>X</li>
+            <li>Y</li>
+            <li>Z</li>
+            <li>#</li>
+        </ul>
+
+    </div>
+
+    <script>
+        xhttp=new XMLHttpRequest();
+        xhttp.open("get","/phonebook/callbooklist.json");
+        xhttp.send();
+
+        xhttp.onload=function(){
+            data=xhttp.responseText;
+            console.log(data);
+
+            obj=JSON.parse(data);
+            console.log(obj);
+
+            const list = document.querySelector(".list");
+
+            for(let i = 0; i<obj.length; i++){
+                const name = obj[i]["name"];
+                const tel = obj[i]["tel"];
+                console.log(name,tel);
+
+                const pb=`<div class="wrap">
+                    <div class="face"><img src="https://png.pngtree.com/png-clipart/20241009/original/pngtree-have-no-fear-grandpa-is-here-png-image_16251846.png" alt="사진" width="100" height="100"></div>
+                    <div class="name"><span>${name}</span><span>${tel}</span></div>
+                    <div class="arrow"><span>&gt;</span></div>
+                </div>`
+
+                list.innerHTML+=pb+"<hr>";
+            }
+        }
+    </script>
+</body>
+</html>

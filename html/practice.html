@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        :root{
+            --font-size:16px;
+            --text-color:#444444;
+            --bg-color:f5f6fa;
+        }
+
+        *{box-sizing: border-box;}
+
+        body{
+            margin:0;
+            font-family: Times, serif;
+            font-size: large;
+            color:var(--text-color);
+            background: var(--bg-color);
+            text-align: center;
+        }
+
+        h1,h2,h3,p{
+            margin-top: 0;
+        }
+        a{
+            text-decoration: none;
+            color:inherit
+        }
+
+        header{
+            background: #49a261;
+            padding:10px 10px;
+            text-align: center;
+        }
+
+
+        .footer{
+            background: #8b6886;
+            color:rgb(82, 3, 194);
+            text-align: center;
+        }
+        .footer > div{
+        margin:0 auto;
+        }
+        .footer p{
+        margin-bottom: 0;
+        }
+
+
+
+        .cards {
+            display: flex;
+            gap: 20px;        
+            justify-content: center;      
+        }
+
+
+        .card {
+            width: 200px;          
+            padding: 20px;        
+            border: 1px solid gray; 
+            border-radius: 10px;   
+            background: darkgreen; 
+            text-align: center;    
+        }
+
+
+    .card:hover {
+        box-shadow: 0 2px 5px gray; 
+        color: plum;       
+         
+    }
+
+     html,body{
+        min-height: 100%;
+    } 
+    body{
+        min-height: 100vh; 
+        display: flex;
+        flex-direction: column;
+    }
+    .main{
+    flex:1;
+    }
+
+
+
+    .menu {
+        display: flex;
+        gap: 30px;
+        justify-content: center;
+        margin-bottom: 30px;
+        padding: 20px;
+    }
+
+    .menu a {
+        font-size: 18px;
+        color: #333333;
+    }
+
+    .menu a:hover {
+        color: #49a261;
+    }
+
+    
+    </style>
+</head>
+
+    <header class="header">
+        <h1>홍유찬입니다만.</h1>
+    </header>
+
+    
+<main class="main">
+    
+    <nav class="menu">
+        <a href="#">유찬이의 얼굴보기</a>
+        
+        <a href="#">유찬이의 일대기</a>
+        
+        <a href="#">유찬이가 지금까지 사귄 여자친구 목록</a>
+        
+        <a href="#">유찬이의 성적표</a>
+    </nav>
+
+
+        <h1>유찬이의 개인정보 모음</h1>
+        <p>유찬이의 정보를 모아둔 페이지입니다.</p>
+
+        <section class="cards">
+            <article class="card">
+                <h3>생일</h3>
+                <h2>2004.12.12</h2>
+                <button>상세보기</button>
+            </article>
+
+            <article class="card">
+                <h3>게시글</h3>
+                <h2>350건</h2>
+                <button>상세보기</button>
+            </article>
+
+            <article class="card">
+                <h3>문의사항</h3>
+                <h2>25건</h2>
+                <button>상세보기</button>
+            </article>
+         </section>
+
+        </section>
+        <!-- 회원검색 -->
+        <div>
+            <h3>맞선상대 이름 입력하기</h3>
+            <input type="text" placeholder="이름을 입력하세요.">
+            <button>이름 입력</button>
+        </div>
+        
+    </main>
+    <footer class="footer">
+        <p>나 홍유찬</p>
+        <p>23살인디</p>
+        <p>여자친구구함</p>
+        <p>제발 구해져라</p>
+    </footer>
+
+</body>
+</html>

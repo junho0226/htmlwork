@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 슈팅게임</title>
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #111827;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 20px;
+        }
+
+        .game-info {
+            margin: 15px;
+            font-size: 20px;
+        }
+
+        canvas {
+            background-color: #020617;
+            border: 3px solid #38bdf8;
+            border-radius: 10px;
+            max-width: 95%;
+        }
+
+        button {
+            margin: 15px;
+            padding: 12px 30px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        p {
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>🚀 JavaScript 슈팅게임</h2>
+
+    <div class="game-info">
+        점수: <span id="score">0</span>
+        |
+        생명: <span id="life">3</span>
+    </div>
+
+    <canvas id="gameCanvas" width="500" height="600"></canvas>
+
+    <br>
+
+    <button onclick="startGame()">게임 시작 / 재시작</button>
+
+    <p>이동: 방향키 또는 WASD | 공격: 스페이스바</p>
+
+    <script>
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let score = 0;
+        let life = 3;
+        let gameRunning = false;
+        let animationId;
+        let enemyTimer = 0;
+        let shootTimer = 0;
+
+        const keys = {};
+
+        // 플레이어
+        const player = {
+            x: 230,
+            y: 530,
+            width: 40,
+            height: 45,
+            speed: 5
+        };
+
+        let bullets = [];
+        let enemies = [];
+
+        // 키보드 입력
+        document.addEventListener("keydown", function(e) {
+            if (["ArrowUp", "ArrowDown", "ArrowLeft",
+                 "ArrowRight", "Space"].includes(e.code)) {
+                e.preventDefault();
+            }
+
+            keys[e.code] = true;
+        });
+
+        document.addEventListener("keyup", function(e) {
+            keys[e.code] = false;
+        });
+
+        // 게임 시작
+        function startGame() {
+            cancelAnimationFrame(animationId);
+
+            score = 0;
+            life = 3;
+            enemyTimer = 0;
+            shootTimer = 0;
+
+            bullets = [];
+            enemies = [];
+
+            player.x = 230;
+            player.y = 530;
+
+            document.getElementById("score").textContent = score;
+            document.getElementById("life").textContent = life;
+
+            gameRunning = true;
+
+            gameLoop();
+        }
+
+        // 플레이어 그리기
+        function drawPlayer() {
+            ctx.fillStyle = "#38bdf8";
+
+            ctx.beginPath();
+            ctx.moveTo(player.x + player.width / 2, player.y);
+            ctx.lineTo(player.x, player.y + player.height);
+            ctx.lineTo(player.x + player.width, player.y + player.height);
+            ctx.closePath();
+            ctx.fill();
+
+            // 우주선 중앙
+            ctx.fillStyle = "white";
+            ctx.fillRect(player.x + 17, player.y + 20, 6, 15);
+        }
+
+        // 플레이어 이동
+        function movePlayer() {
+            if (keys["ArrowLeft"] || keys["KeyA"]) {
+                player.x -= player.speed;
+            }
+
+            if (keys["ArrowRight"] || keys["KeyD"]) {
+                player.x += player.speed;
+            }
+
+            if (keys["ArrowUp"] || keys["KeyW"]) {
+                player.y -= player.speed;
+            }
+
+            if (keys["ArrowDown"] || keys["KeyS"]) {
+                player.y += player.speed;
+            }
+
+            // 화면 밖 이동 방지
+            player.x = Math.max(
+                0,
+                Math.min(canvas.width - player.width, player.x)
+            );
+
+            player.y = Math.max(
+                0,
+                Math.min(canvas.height - player.height, player.y)
+            );
+        }
+
+        // 총알 발사
+        function shoot() {
+            bullets.push({
+                x: player.x + player.width / 2 - 3,
+                y: player.y,
+                width: 6,
+                height: 15,
+                speed: 8
+            });
+        }
+
+        // 총알 이동 및 출력
+        function updateBullets() {
+            for (let i = bullets.length - 1; i >= 0; i--) {
+                let bullet = bullets[i];
+
+                bullet.y -= bullet.speed;
+
+                ctx.fillStyle = "#facc15";
+                ctx.fillRect(
+                    bullet.x,
+                    bullet.y,
+                    bullet.width,
+                    bullet.height
+                );
+
+                if (bullet.y + bullet.height < 0) {
+                    bullets.splice(i, 1);
+                }
+            }
+        }
+
+        // 적 생성
+        function createEnemy() {
+            const width = 40;
+
+            enemies.push({
+                x: Math.random() * (canvas.width - width),
+                y: -50,
+                width: width,
+                height: 40,
+                speed: 2 + score / 100
+            });
+        }
+
+        // 적 이동 및 출력
+        function updateEnemies() {
+            for (let i = enemies.length - 1; i >= 0; i--) {
+                let enemy = enemies[i];
+
+                enemy.y += enemy.speed;
+
+                ctx.fillStyle = "#ef4444";
+                ctx.fillRect(
+                    enemy.x,
+                    enemy.y,
+                    enemy.width,
+                    enemy.height
+                );
+
+                // 적이 화면 아래로 내려간 경우
+                if (enemy.y > canvas.height) {
+                    enemies.splice(i, 1);
+                    decreaseLife();
+                }
+            }
+        }
+
+        // 충돌 판정
+        function isCollision(a, b) {
+            return (
+                a.x < b.x + b.width &&
+                a.x + a.width > b.x &&
+                a.y < b.y + b.height &&
+                a.y + a.height > b.y
+            );
+        }
+
+        // 충돌 처리
+        function checkCollision() {
+
+            // 총알과 적 충돌
+            for (let i = bullets.length - 1; i >= 0; i--) {
+                let hit = false;
+
+                for (let j = enemies.length - 1; j >= 0; j--) {
+                    if (isCollision(bullets[i], enemies[j])) {
+                        bullets.splice(i, 1);
+                        enemies.splice(j, 1);
+
+                        score += 10;
+                        document.getElementById("score").textContent = score;
+
+                        hit = true;
+                        break;
+                    }
+                }
+
+                if (hit) continue;
+            }
+
+            // 플레이어와 적 충돌
+            for (let i = enemies.length - 1; i >= 0; i--) {
+                if (isCollision(player, enemies[i])) {
+                    enemies.splice(i, 1);
+                    decreaseLife();
+                }
+            }
+        }
+
+        // 생명 감소
+        function decreaseLife() {
+            if (!gameRunning) return;
+
+            life--;
+            document.getElementById("life").textContent = life;
+
+            if (life <= 0) {
+                gameOver();
+            }
+        }
+
+        // 게임 종료
+        function gameOver() {
+            gameRunning = false;
+
+            ctx.fillStyle = "rgba(0, 0, 0, 0.7)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "white";
+            ctx.textAlign = "center";
+
+            ctx.font = "bold 40px Arial";
+            ctx.fillText("GAME OVER", 250, 270);
+
+            ctx.font = "24px Arial";
+            ctx.fillText("최종 점수: " + score, 250, 320);
+
+            ctx.font = "16px Arial";
+            ctx.fillText("재시작 버튼을 눌러주세요", 250, 360);
+        }
+
+        // 게임 반복
+        function gameLoop() {
+            if (!gameRunning) return;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            movePlayer();
+            drawPlayer();
+
+            // 스페이스바 공격
+            if (shootTimer > 0) {
+                shootTimer--;
+            }
+
+            if (keys["Space"] && shootTimer === 0) {
+                shoot();
+                shootTimer = 12;
+            }
+
+            updateBullets();
+
+            // 적 생성 주기
+            enemyTimer++;
+
+            if (enemyTimer >= 60) {
+                createEnemy();
+                enemyTimer = 0;
+            }
+
+            updateEnemies();
+            checkCollision();
+
+            if (gameRunning) {
+                animationId = requestAnimationFrame(gameLoop);
+            }
+        }
+
+        // 시작 화면
+        ctx.fillStyle = "white";
+        ctx.textAlign = "center";
+        ctx.font = "25px Arial";
+        ctx.fillText("게임 시작 버튼을 눌러주세요", 250, 300);
+
+    </script>
+
+</body>
+</html>

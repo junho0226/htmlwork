@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="btn">테이블에 행추가</button>
+
+    <table border="1" id="board">
+        <tr>
+            <td>번호</td>
+            <td>제목</td>
+            <td>조회수</td>
+            <td>작성자</td>
+        </tr>
+    </table>
+
+    <script>
+        // 사전에 객체를 얻는 작업
+        const btn=document.getElementById("btn");
+        const table=document.getElementById("board");
+
+        var i=0;
+
+        btn.addEventListener("click",()=>{
+            for(let j=0; j<5; j++){
+                i++;
+
+                // tr을 생성 or 행 추가
+                const row=table.insertRow();
+
+                // td 생성
+                const cell1=row.insertCell();
+                const cell2=row.insertCell();
+                const cell3=row.insertCell();
+                const cell4=row.insertCell();
+
+                // td 안에 값 입력
+                cell1.textContent=i;
+                cell2.textContent="제목이 추가되어요";
+                cell3.textContent="1";
+                cell4.textContent="홍길동";
+            }
+        });
+    </script>
+</body>
+</html>

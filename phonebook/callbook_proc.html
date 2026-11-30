@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <div id = "img"><img src = "" alt = "https://png.pngtree.com/png-clipart/20241009/original/pngtree-have-no-fear-grandpa-is-here-png-image_16251846.png"></div>
+        <div id = "name">이름</div>
+        <div id = "tel">전화번호</div>
+    </div>
+    <script>
+        console.log(location.href);
+        const url=new URL(location.href);
+        console.log("주소",url.host);
+        console.log("경로(파일명)",url.pathname);
+        console.log("파라메다(전달값)",url.search);
+
+    </script>
+</body>
+</html>

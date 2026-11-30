@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+       #wrap{
+        background-color: rgba(152, 151, 151, 0.5);
+        border-radius: 10px;
+        width: 100%;
+        justify-content: center;
+        padding-top: 10px;
+        padding-left: 15px;
+    } 
+    #wrap>h3{
+        color: purple;
+    }
+    .loginbox{
+        list-style: none;
+        padding: 0;
+
+    }
+    .loginbox>:nth-child(1)>input{
+        width: 90%;
+        height: 20px;
+        background-color: rgb(234, 232, 232);
+        border-radius: 5px;
+    }
+
+    .loginbox input[type="password"]{
+        width: 90%;
+        height: 20px;
+        background-color: rgb(234, 232, 232);
+        border-radius: 5px;
+    }
+    
+    .loginbox input[type="submit"]{
+        width: 95%;
+        height: 30px;
+        background-color: rgba(186, 85, 154,0.5);
+        border-radius: 5px;
+        color: white;
+    }
+    .loginbox>li{
+        padding-bottom: 10px;
+    }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="navbar">
+        <div class="navbar_logo">
+            <i class="fa-brands fa-accusoft"></i>
+            <span>MYOUNGJI</span>
+        </div>
+
+        <ul class="navbar_menu">
+            <li>회사소개</li>
+            <li>사업안내</li>
+            <li>예약안내</li>
+            <li>갤러리</li>
+            <li>
+                <a href="board.html">게시판</a>
+            </li>
+        </ul>
+
+        <ul class="navbar_icon">
+            <li>
+                <i class="fa-solid fa-envelope"></i>
+            </li>
+            <li>
+                <i class="fa-solid fa-camera"></i>
+            </li>
+            <li>
+                <a href="login.html"><i class="fa-solid fa-user-plus"></i></a>
+            </li>
+           
+        </ul>
+
+        <i class="fa-solid fa-bars menu-bar"></i>
+    </div>
+    </header>
+
+
+    <main class="main">
+        <form action="login_proc.html" method="post">
+    <div id="wrap" class="main_loginwrap">
+        <h3>Login</h3>
+        <p>
+            <ul class="loginbox">
+                <li><input type="text" name="email" id="email" placeholder="email"></li>
+                <li><input type="password" name="passsword" id="passsword" placeholder="passsword"></li>
+                <li><input type="checkbox" name="idsave" id="idsave" checked>아이디 저장하기 
+                    <span><a href="member.html">회원가입</a></span>
+                </li>
+                <li><input type="submit" value="Login"></li>
+            </ul>
+        </p>
+    </div>
+    </form>
+    </main>
+    <footer class="footer">
+        <p>나 홍유찬인데</p>
+        <p>주소:서울시 서대문구 | 대표전화:02-222-2222</p>
+        <p>이메일:contact@gmail.com</p>
+        <p>@2026 나 홍유찬인데.ALL Right Reserved</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <h1 id="h1" onclick="test()">기본제목입니다.</h1> -->
+    <h1 id="h1">기본제목입니다.</h1>
+</body>
+<script>
+    // function test(){alert('test');}
+    const h1=document.getElementById("h1");
+    //이벤트처리<h1 onclick="callfunc()"> => 생성처리
+    h1.addEventListener("click",function(){alert('click test')}); //2번째 입력값 콜백 함수 호출
+    h1.addEventListener("mouseover",function(){this.style.backgroundColor='yellow'}); 
+    h1.addEventListener("mouseout",function(event){
+        event.preventDefault();
+        event.target.style.backgroundColor='red'
+    });
+
+    const body=document.querySelector("body");
+    body.textContent="";
+    body.addEventListener("keypress",function(e){
+        console.log("영문알파벳: ",e.key);
+        console.log("아스키코드: ",e.keyCode);
+        console.log("키 + 영문 대문자 알파뱃: ",e.code);
+        body.textContent+=e.key;
+        //문제: 엔터키를 누르면 body 화면 줄바꿈 처리 되도록 코드 작성 <br> 사용
+        if(e.key==="Enter")body.textContent += "\n";
+
+    });
+        body.style.whiteSpace="pre-wrap";
+
+</script>
+</html>

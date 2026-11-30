@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        .navbar{
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .menu-bar{
+            display: none;
+        }
+
+        .navbar_menu{
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .navbar_icon{
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        *{
+            /* border:1px solid red; */
+        }
+
+        .navbar_logo{
+            display: flex;
+            align-items: center; /* 아래의 태그를 세로 중앙정렬 */
+            justify-content: center; /* 아래의 태그를 가로 중앙정렬 */
+            width: 30%;
+            justify-content: left;
+        }
+
+        /* font관련 속성은 상속이 일어난다. 하지만 a태그는 별도 처리 */
+
+        .navbar{
+            color: white;
+            background: rgb(5, 5, 75);
+        }
+
+        /* a 태그느 text가 상속되지않으며 별도로 설정해야한다. a:link , a:puple , a:visit */
+        a{
+            color: white;
+            padding: 12px 8px;
+        }
+
+        body{
+            margin: 0 auto;
+        }
+
+        .fa-accusoft{
+            font-size: 50px;
+        }
+
+        .navbar_menu > li{
+            padding: 12px 8px;
+        }
+
+        .navbar_icon{
+            align-items: center;
+            width: 30%;
+            justify-content: right;
+        }
+
+        .navbar_menu > li:hover{
+            background-color: white;
+            color: rgb(5, 5, 75);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="navbar_logo">
+            <i class="fa-brands fa-accusoft"></i>
+            <span>MYOUNGJI</span>
+        </div>
+
+        <ul class="navbar_menu">
+            <li>회사소개</li>
+            <li>사업안내</li>
+            <li>예약안내</li>
+            <li>갤러리</li>
+            <li>
+                <a href="board.html">게시판</a>
+            </li>
+        </ul>
+
+        <ul class="navbar_icon">
+            <li>
+                <i class="fa-solid fa-envelope"></i>
+            </li>
+            <li>
+                <i class="fa-solid fa-camera"></i>
+            </li>
+            <li>
+                <i class="fa-solid fa-user-plus"></i>
+            </li>
+        </ul>
+
+        <i class="fa-solid fa-bars menu-bar"></i>
+    </header>
+</body>
+</html>

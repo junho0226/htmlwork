@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마포구청</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+       ul{
+ margin:0;
+            padding:0;
+            text-align: center;
+       }
+       
+       li{
+
+
+       }
+
+        body {
+            background-color: skyblue;
+        }
+
+        
+        .header {
+            background: white;
+            padding: 10px 10px;
+            margin-bottom: 20px; 
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center; 
+            background-color: #4773b5;
+            padding: 20px;
+            gap: 30px;
+        }
+        
+        .top-bar {
+            background-color: #6091c8;
+            text-align: center;
+            padding: 12px;
+        }
+
+        
+        .top-bar a {
+            visibility: hidden;
+        }
+
+        
+        .top-bar:hover a {
+            visibility: visible;
+            color: white;
+        }
+
+
+        .top-menu1 {
+            display: flex;
+            justify-content: left; 
+            align-items: center;
+            gap: 25px;
+            background-color: white;
+            padding: 12px 30px;
+            
+        }
+        .top-menu2 {
+            display: flex;
+            justify-content: right; 
+            align-items: center;
+            gap: 25px;
+            background-color: white;
+            padding: 12px 30px;
+            
+        }
+
+        .menu {
+            display: flex;
+            gap: 30px;
+            margin:0 auto;
+        }
+
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+        }
+
+        
+        input {
+            background-color: gray;
+            border: none;
+            width: 300px;
+            height: 50px;
+            border-radius: 40px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(5, 200px);
+            gap: 40px;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+        
+        
+        .box2 {
+            width: 200px;
+            height: 160px;
+            background-color: white;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            gap: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+
+<body>
+     
+    <div class="top-bar">
+        <a href="#">바로가기</a>
+    </div>
+
+    
+    <div class="top-menu1">
+        <ul>
+        <a href="#">마포구청</a>
+        <a href="#">보건소</a>
+        <a href="#">평생학습포털</a>
+        <a href="#">동주민센터</a>
+        <a href="#">문화관광</a>
+        <a href="#">마포청년정보</a>
+        <a href="#">교육의 달</a>
+        <a href="#">마포구의회</a>
+        </ul>
+    </div>
+
+    <div class = "top-menu2">
+        <ul>
+            <li><a href="#"><i class="fa-brands fa-signal-messenger"></i>구청소식 문자알림</a></li>
+            <li><a href="#"><i class="fa-sharp fa-light fa-input-password"></i>로그인</a></li>
+            <li><a href="#"><i class="fa-duotone fa-light fa-user-beard"></i>마이페이지</a></li>
+            <li><a href="#"><i class="fa-sharp fa-solid fa-earth-americas"></i>언어선택</a></li>
+            
+        </ul>
+    </div>
+
+    
+    <header class="header">
+        <h2>다시뛰는 마포 <br>함께하는 미래</h2>
+    </header>
+
+   
+    <div class="nav-bar">
+        <nav class="menu">
+            <a href="#">전자민원창구</a>
+            <a href="#">소통과 참여</a>
+            <a href="#">열린행정</a>
+            <a href="#">마포구 소개</a>
+            <a href="#">분야별정보</a>
+        </nav>
+
+       
+        <div class="search-box">
+            
+            <input type="text" placeholder="          ">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+    </div>
+
+<div class="content-area">
+
+    
+</div>
+    
+<div class="container">
+
+    <div class="box2">
+        <i class="fa-solid fa-wheelchair"></i>
+        <span>사회복지</span>
+    </div>
+
+    <div class="box2">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>안전마포</span>
+    </div>
+
+    <div class="box2">
+        <i class="fa-solid fa-piggy-bank"></i>
+        <span>일자리/경제</span>
+    </div>
+
+    <div class="box2">
+        <i class="fa-solid fa-person-running"></i>
+        <span>교육/생활체육</span>
+    </div>
+
+    <div class="box2">
+        <i class="fa-solid fa-square-parking"></i>
+        <span>교통/주차</span>
+    </div>
+
+    <div class="box2">
+        <i class="fa-solid fa-recycle"></i>
+        <span>환경 재활용</span>
+    </div>
+
+    <div class="box2">
+        <i class="fa-solid fa-building"></i>
+        <span>건축/부동산</span>
+    </div>
+
+    <div class="box2">
+        <i class="fa-solid fa-paw"></i>
+        <span>동물복지</span>
+    </div>
+
+    <div class="box2">
+        <i class="fa-solid fa-notes-medical"></i>
+        <span>건강정보</span>
+    </div>
+
+    <div class="box2">
+        <i class="fa-solid fa-child"></i>
+        <span>아동친화</span>
+    </div>
+
+    <div class="box2">
+        <i class="fa-solid fa-school"></i>
+        <span>베이비시터하우스 어린이집</span>
+    </div>
+
+</div>
+
+        
+
+</body>
+</html>

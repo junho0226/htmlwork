@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * { border:1px solid}
+        span,button{
+            display:block;
+        }
+    </style>
+</head>
+<body>
+    <div>div</div>
+    <span>span</span>
+    <button>button1</button>
+    <button>button2</button>
+    <div>div2</div>
+    <script>
+        console.log(Math.random()) //새로고침할때 마다 랜덤한값을 소수점 값, 
+        console.log(Math.random()* 1677215)
+        console.log(Math.floor(Math.random()* 16777215))
+        console.log(Math.floor(Math.random()* 1677215).toString())
+        console.log('#'+Math.floor(Math.random()* 16777215).toString()) //문자열을 받고 10진수로 색깔을 표현한거 #FFFFFF이게 16진수로 표현
+        console.log('#'+Math.floor(Math.random()* 16777215).toString())
+        let color="#"+Math.floor(Math.random()* 16777215).toString()
+        let div = document.querySelector("div")
+        //div.style.backgroundColor=color
+        div.style.borderColor=color
+        console.log(document.querySelectorAll("*"))
+        document.querySelectorAll("*").forEach(
+            tag => {
+                 let color="#"+Math.floor(Math.random()* 16777215).toString();
+                  div.style.borderColor=color
+            }
+        )//각각 반복(forEach)
+         document.querySelector("html").style.borderColor="skyblue"
+         document.getElementsByTagName("body")[0].style.borderColor="orange"
+    </script>
+</body>
+</html>

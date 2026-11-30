@@ -1,0 +1,5 @@
+id:hongyouchan
+password:1234
+account:02-125-45678
+
+:분리시키고 줄단위로 분리

@@ -1,0 +1,17 @@
+{
+    "title" :"자바프로그래밍 기초",
+    "author":["홍유찬","김승민"],
+    "price":1000,
+    "print":function(){
+        console.log(title);
+    },
+    "addbook":{
+    "title" :"자바프로그래밍 기초일까 아닐까",
+    "author":["홍유찬","김승민"],
+    "price":30000
+    
+
+    }
+
+
+}

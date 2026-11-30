@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        ul{
+            margin:0;
+            padding:0;
+            list-style: none;
+            display:flex; /*display는 flex는 하위 속성(태그)에 
+            대해 설정이 적용*/
+            justify-content: space-around;
+            /* justify-content: space-between; */
+            flex-direction: column; /*밑으로 내려옴*/
+            /*flex-direction: row;  옆으로 출력됨*/
+            /* align-items: center; */ /*li태그에 적용되며 크기inline속성이 되며 
+            justify ,item은 태그를 조절한다. (상위태그 설정)*/
+
+        }
+        li{
+            border:1px solid crimson;
+            padding:12px 8px;
+            text-align: center; /*텍스트 정렬은 자신의 태그에서 설정*/
+        }
+        li:hover{
+            background-color: darkgoldenrod;
+            color: yellow;
+        }
+    </style>
+</head>
+<body>
+    <p></p>
+    <div style="border:1px solid pink">
+        <ul style = "border:1px soild darkmagenta">
+            <li>유찬소개</li> 
+            <li>유찬안내</li>
+            <li>종강날 유찬</li>
+            <li>유찬이 정보</li>
+        </ul>
+    </div>
+</body>
+</html>

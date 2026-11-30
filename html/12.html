@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+ul{
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            /* display:flex는 하위 속성(태그)에 대해 설정이 적용
+             */
+             justify-content: space-between;
+             flex-direction: column;
+             /* li태그에 적용되며 크기inline속성
+             justify, item은 태그를 조절한다.(상위태그설정) */
+             /* align-items: center; */
+        }
+
+        li{
+            
+            border: 1px solid gray;
+            padding: 12px 8px;
+            /* text 정렬은 자신의 태그에서 설정 */
+            text-align: center;
+        }
+        li:hover{
+            background-color: gray;
+            color: white;
+        }
+    @media(max-width:1024px){
+        ul{
+            flex-direction: row;
+    }
+    }
+    @media(max-width:768px){
+    ul{
+        flex-direction: column;
+        
+    }    
+    }
+
+    </style>
+
+
+</head>
+<body>
+    <p></p>
+    <div style="border: 1px solid red;">
+    <ul style="border: 1px solid blue;">
+        <li>유찬이 소개</li>
+        <li>유찬이의 학습안내</li>
+        <li>유찬이의 방과후 안내</li>
+        <li>유찬이의 게시판</li>
+    </ul>
+    </div>
+</body>
+</html>
+

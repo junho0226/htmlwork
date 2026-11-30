@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- 모바일 화면에서도 화면 너비에 맞게 표시 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- https://fontawesome.com/search -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        /* header 안의 div를 가로로 배치하고 양쪽 정렬 */
+        .header div{
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* header 안의 ul 목록 스타일 설정 */
+        .header ul{
+            list-style: none; /* 목록 앞의 점 제거 */
+            padding:0;
+            display: flex; /* 목록을 가로로 배치 */
+        }
+
+        /* org_list와 func_list 클래스를 동시에 가진 요소에 적용 */
+        .org_list.func_list{
+            gap:10px;
+        }
+
+        /* 로고 이미지와 텍스트 영역 */
+        .logo{
+            display: flex;
+            align-items: flex-start; /* 위쪽 기준 정렬 */
+            gap:10px; /* 요소 사이 간격 */
+            width:300px;
+        }
+
+        /* 로고 이미지 크기 설정 */
+        .thumbnail{
+            width:100px;
+            height: auto; /* 이미지 비율 유지 */
+            object-fit: cover; /* 이미지가 영역을 채우도록 설정 */
+            /* flex-shrink: 0; */
+        }
+
+        /* 로고 옆 텍스트 설정 */
+        .logo_text{
+            border:1px solid skyblue;
+            flex:1; /* 남은 공간 차지 */
+            /* min-width: 0;
+            word-break: break-word;
+            overflow-wrap: anywhere; */
+            line-height: 1.5; /* 줄 간격 */
+            white-space: pre-line; /* 빈공간일때 줄 바꿈 */
+        }
+
+        /* 상단 메뉴 디자인 */
+        .header ul{
+            list-style: none;
+            padding:0;
+            display: flex;
+            gap:10px; /* 메뉴 사이 간격 */
+            background-color: rgba(0, 135, 252); /*rgb에 a를 붙이면 투명도가 늘어남*/
+        }
+
+        /* 내비게이션 메뉴 디자인 */
+        .nav ul{
+            list-style: none;
+            padding: 0;
+            display: flex; /* 메뉴 가로 배치 */
+            gap: 10px;
+            background-color: rgba(88, 88, 231, 0.5);
+        }
+
+        /* 내비게이션 메뉴 항목 */
+        .nav li{
+            padding:12px 8px; /* 위아래 12px, 좌우 8px */
+            color:rgb(255, 255, 255);
+        }
+
+        /* 마우스를 올리면 아래쪽에 검은색 테두리 표시 */
+        .nav li:hover{ /*마우스 올렸을때 메뉴반전 */
+            border-bottom: 5px solid black;
+        }
+
+        /* 검색창 디자인 */
+        .nav li input{
+            border-radius: 30px; /* 검색창 모서리 둥글게 */
+            width:200px;
+            height: 30px;
+        }
+
+        /* 여섯 번째 메뉴(검색창)를 위치 기준으로 설정 */
+        .nav li:nth-child(6){
+            position: relative;
+        }
+
+        /* 검색 아이콘을 검색창 오른쪽에 배치 */
+        .nav li:nth-child(6) > i{
+            position: absolute; /* 부모 요소 기준 위치 지정 */
+            right:20px;
+            top:45%;
+            color:black;
+        }
+
+        /* .nav li:nth-child(6){
+            border-bottom: none;
+        } */
+
+        /* 마지막 자식 선택 의도이나 현재 선택자에는 인자가 없어 적용되지 않음 */
+        .nav li:nth-last-child{
+            border-bottom: none;
+        }
+
+        /* 모든 요소의 크기 계산을 content-box 방식으로 설정 */
+        *{
+            box-sizing: content-box;
+        }
+
+        /* 메인 콘텐츠 영역 */
+        .view{
+            display:flex; /* 내부 요소 가로 배치 */
+            gap:20px; /* 요소 사이 간격 */
+            flex-wrap: wrap; /* wrap은 감싼다. 자동으로 줄바꿈이 일어난다.*/
+        }
+
+        /* 메인 콘텐츠 안의 span 디자인 */
+        .view>span{
+            min-width: 200px;/* 줄어드는 크기를 고정 */
+            width: 200px;
+            height: 200px;
+            border:1px solid gray;
+            display: felx;
+            justify-content: center; /* 가로 가운데 정렬 */
+            align-items: center; /* 세로 가운데 정렬 */
+        }
+
+        /* 미디어커리 아래에 위치한 경우 동작되지 않음 */
+        /* 기본 PC 화면에서는 햄버거 메뉴 숨김 */
+        .menubar{
+            visibility: hidden; /* 화면에서 보이지 않게 설정 */
+            position: absolute; /* 일반 배치에서 제외하고 위치 지정 */
+        }
+
+        /* 화면 너비가 768px 이하일 때 적용되는 반응형 CSS */
+        @media(max-width:768px){
+
+            /* 모바일 화면에서 상단 메뉴 숨김 */
+            .org{
+                height: 0px; /* 메뉴 영역 높이를 0으로 설정 */
+                visibility: hidden; /* 메뉴를 보이지 않게 설정 */
+            }
+
+            /* 햄버거 메뉴의 위치 기준 설정 */
+            .header{
+                position: relative;
+            }
+
+            /* 모바일 화면에서 햄버거 메뉴 표시 */
+            .menubar{
+                visibility: visible; /* 숨겨진 메뉴 아이콘 표시 */
+                top:20px; /* 위쪽에서 20px */
+                right: 20px; /* 오른쪽에서 20px */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 상단 헤더 영역 -->
+    <header class="header">
+
+        <!-- 모바일 화면에서 표시되는 햄버거 메뉴 아이콘 -->
+        <i class="fa-solid fa-bars menubar"></i>
+
+        <!-- 상단 기관 메뉴 및 사용자 기능 메뉴 -->
+        <div class = "org">
+
+            <!-- 기관 관련 메뉴 -->
+            <ul class="org_list">
+                <li>마포구청</li>
+                <li>보건소</li>
+                <li>평생학습포털</li>
+                <li>동주민센터</li>
+                <li>문화관강</li>
+                <li>마포청년정보</li>
+                <li>교육의 달</li>
+                <li>마포구의회</li>
+            </ul>
+
+            <!-- 로그인 및 사용자 기능 메뉴 -->
+            <ul class="func_list">
+                <li><i class="fa-brands fa-signal-messenger"></i>구성소식 알림문자</li>
+                <li><i class="fa-solid fa-key"></i>로그인</li>
+                <li><i class="fa-solid fa-person-arrow-down-to-line"></i>마이페이지</li>
+                <li><i class="fa-solid fa-earth-americas"></i>언어선택</li>
+            </ul>
+        </div>
+
+        <!-- 로고 이미지와 문구 -->
+        <div class="logo">
+            <img class = "thumbnail" src="/html/img/logo.png" alt="마포구청로고" width:100px>
+
+            <!-- 로고 옆 텍스트 -->
+            <span class = "logo_text">다시뛰는마포! 
+                함께하는미래
+            </span>
+        </div>
+    </header>
+
+    <!-- 웹페이지 메인 영역 -->
+    <main class="main">
+
+        <!-- 주요 내비게이션 메뉴 -->
+        <nav class="nav">
+            <ul>
+                <li>전자민원창구</li>
+                <li>소통과참여</li>
+                <li>열린행정</li>
+                <li>마포구소개</li>
+                <li>분야별정보</li>
+
+                <!-- 검색창과 돋보기 아이콘 -->
+                <li><input type="text"><i class="fa-solid fa-magnifying-glass"></i></li>
+            </ul>
+        </nav>
+
+        <!-- 분야별 정보 메뉴 영역 -->
+        <div class = "view">
+            <span><i class="fa-solid fa-wheelchair"></i>사회복지</span>
+            <span><i class="fa-solid fa-shield-halved"></i>안전마포</span>
+            <span><i class="fa-solid fa-piggy-bank"></i>일자리/경제</span>
+            <span><i class="fa-solid fa-person-running"></i>교육/생활체육</span>
+            <span><i class="fa-solid fa-square-parking"></i>교통/주차</span>
+            <span><i class="fa-solid fa-recycle"></i>환경/재활용</span>
+            <span><i class="fa-solid fa-building"></i>건축/부동산</span>
+            <span><i class="fa-solid fa-paw"></i>동물복지</span>
+            <span><i class="fa-solid fa-notes-medical"></i>건강정보</span>
+            <span><i class="fa-solid fa-child"></i>아동친화</span>
+            <span><i class="fa-solid fa-school"></i>베이비시터하우스 어린이집</span>
+        </div>
+    </main>
+
+    <!-- 페이지 하단 영역 -->
+    <footer class="footer"></footer>
+
+</body>
+</html>

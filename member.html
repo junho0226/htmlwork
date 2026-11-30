@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* 회원가입 화면 */
+        .member-main{
+            width: 53%;
+            height: auto;
+            min-height: 100vh;
+            margin: 0 auto;
+            padding: 14px;
+            background-color: #4aafb5;
+            box-sizing: border-box;
+        }
+
+        .member-main .wrap{
+            width: 100%;
+            min-height: calc(100vh - 28px);
+            margin: 0;
+            padding: 60px 40px;
+            background-color: white;
+            border: none;
+            border-radius: 0;
+            box-sizing: border-box;
+        }
+
+        .member-main .wrap h3{
+            font-size: 24px;
+            padding-top: 1px;
+        }
+
+        .member-main .wrap p{
+            font-size: 12px;
+            padding-bottom: 1px;
+        }
+
+        /* 입력창 */
+        .member-main .wrap input[type="text"],
+        .member-main .wrap input[type="password"],
+        .member-main .wrap input[type="tel"]{
+            width: 100%;
+            height: 40px;
+            box-sizing: border-box;
+            background-color: rgba(237, 237, 237, 0.5);
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+        }
+
+        .member-main .wrap input[type="email"]{
+            width: 47%;
+            height: 40px;
+            box-sizing: border-box;
+            background-color: rgba(237, 237, 237, 0.5);
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+        }
+
+        .member-main .wrap input[type="number"]{
+            width: 33%;
+            height: 40px;
+            box-sizing: border-box;
+            background-color: rgba(255, 255, 255, 0.5);
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+        }
+
+        .member-main .login{
+            list-style: none;
+            padding: 0;
+        }
+
+        .member-main .login li{
+            margin-bottom: 5px;
+            padding: 1px;
+        }
+
+        /* 아이디 중복확인 */
+        .member-main .id-area{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .member-main .id-area input[type="text"]{
+            width: 70%;
+        }
+
+        .member-main .id-area input[type="button"]{
+            position: static;
+            width: 30%;
+            height: 40px;
+            background-color: rgb(8, 50, 104);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* 이메일 */
+        .member-main .email-area{
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .member-main .email-area input[type="text"]{
+            width: 47%;
+            min-width: 0;
+        }
+
+        /* 생년월일 */
+        .member-main .birth-area{
+            display: flex;
+            gap: 5px;
+        }
+
+        .member-main .birth-area input[type="number"]{
+            width: 33%;
+            min-width: 0;
+        }
+
+        /* 가입하기 / 가입취소 */
+        .member-main .signup-buttons{
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .member-main .signup-buttons input{
+            width: 49%;
+            height: 40px;
+            box-sizing: border-box;
+            background-color: rgba(237, 237, 237, 0.5);
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        @media(max-width: 800px){
+            .member-main{
+                width: 95%;
+            }
+
+            .member-main .wrap{
+                padding: 30px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- header -->
+    <header class="header">
+        <div class="navbar">
+
+            <div class="navbar_logo" onclick="location.href='index.html'">
+                <i class="fa-brands fa-accusoft"></i>
+                <span>MYOUNGJI</span>
+            </div>
+
+            <ul class="navbar_menu">
+                <li>회사소개</li>
+                <li>사업안내</li>
+                <li>예약안내</li>
+                <li>갤러리</li>
+                <li>
+                    <a href="board.html">게시판</a>
+                </li>
+            </ul>
+
+            <ul class="navbar_icon">
+                <li>
+                    <i class="fa-solid fa-envelope"></i>
+                </li>
+                <li>
+                    <i class="fa-solid fa-camera"></i>
+                </li>
+                <li>
+                    <a href="login.html">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </a>
+                </li>
+            </ul>
+
+            <i class="fa-solid fa-bars menu-bar"></i>
+        </div>
+    </header>
+
+    <!-- main -->
+    <main class="main member-main">
+
+        <div class="wrap">
+
+            <h3>회원가입</h3>
+            <p>회원이 되어 다양한 혜택을 경험해보세요.</p>
+
+            <form action="#" method="post">
+
+                <ul class="login">
+
+                    <li>아이디</li>
+                    <li class="id-area">
+                        <input type="text" name="id" id="id"
+                        placeholder="아이디 입력(6~20자)">
+
+                        <input type="button" id="submit1"
+                        value="중복확인">
+                    </li>
+
+                    <li>비밀번호</li>
+                    <li>
+                        <input type="password" name="password"
+                        id="password"
+                        placeholder="비밀번호 입력(문자,숫자,특수문자 포함 8~20자)">
+                    </li>
+
+                    <li>비밀번호 확인</li>
+                    <li>
+                        <input type="password" name="password_check"
+                        id="password_check"
+                        placeholder="비밀번호 재입력">
+                    </li>
+
+                    <li>이름</li>
+                    <li>
+                        <input type="text" name="name" id="name"
+                        placeholder="이름을 입력해주세요">
+                    </li>
+
+                    <li>전화번호</li>
+                    <li>
+                        <input type="tel" name="tel" id="tel"
+                        placeholder="휴대폰 번호 입력('-' 제외 11자리 입력)">
+                    </li>
+
+                    <li>이메일 주소</li>
+                    <li class="email-area">
+                        <input type="text" name="email"
+                        id="email" placeholder="이메일 주소">
+
+                        @
+
+                        <input type="text" name="domain"
+                        id="domain" placeholder="naver.com">
+                    </li>
+
+                    <li>생년월일</li>
+                    <li class="birth-area">
+                        <input type="number" name="year"
+                        id="year" placeholder="년도">
+
+                        <input type="number" name="month"
+                        id="month" placeholder="월">
+
+                        <input type="number" name="date"
+                        id="date" placeholder="일">
+                    </li>
+
+                </ul>
+
+                <div class="signup-buttons">
+                    <input type="submit" id="submit2" value="가입하기">
+
+                    <input type="button" id="submit3"
+                    value="가입취소"
+                    onclick="location.href='login.html'">
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <!-- footer -->
+    <footer class="footer">
+        <p>나 홍유찬인데</p>
+        <p>주소:서울시 서대문구 | 대표전화:02-222-2222</p>
+        <p>이메일:contact@gmail.com</p>
+        <p>@2026 나 홍유찬인데.ALL Right Reserved</p>
+    </footer>
+
+</body>
+</html>

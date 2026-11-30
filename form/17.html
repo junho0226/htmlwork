@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* 전체 페이지 크기 및 가운데 정렬 */
+        body{
+            /* width: fit-content; */
+            width: 50%;
+            margin: 0 auto;
+        }
+
+        /* 로그인 박스 배경 및 크기 설정 */
+        #wrap{
+            background-color: rgba(161, 159, 159, 0.5);
+            border-radius: 10px;
+            width: 100%;
+            justify-content: center;
+            padding-top: 10px;
+            padding-left: 15px;
+        }
+
+        /* Login 제목 글자색 */
+        #wrap>h3{
+            color: purple;
+        }
+
+        /* 목록의 기본 점 표시 및 여백 제거 */
+        .loginbox{
+            list-style: none;
+            padding: 0;
+        }
+
+        /* 이메일 입력창 크기 및 배경 설정 */
+        .loginbox>:nth-child(1)>input{
+            width: 90%;
+            height: 30px;
+            background-color: rgb(234, 232, 232);
+            border-radius: 5px;
+        }
+
+        /* 비밀번호 입력창 크기 및 배경 설정 */
+        .loginbox input[type="password"]{
+            width: 90%;
+            height: 30px;
+            background-color: rgb(234, 232, 232);
+            border-radius: 5px;
+        }
+
+        /* 각 목록 사이의 아래쪽 여백 */
+        .loginbox>li{
+            padding-bottom: 10px;
+        }
+
+        /* 로그인 버튼 크기 및 색상 설정 */
+        .loginbox input[type="submit"]{
+            width: 90%;
+            height: 30px;
+            background-color: rgb(255, 0, 255, 0.5);
+            border-radius: 5px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- 로그인 정보를 POST 방식으로 전송 -->
+    <form action="login_proc.html" method="post">
+
+        <!-- 로그인 전체 박스 -->
+        <div id="wrap">
+
+            <!-- 로그인 제목 -->
+            <h3>Login</h3>
+
+            <p>
+                <!-- 로그인 입력 항목 목록 -->
+                <ul class="loginbox">
+
+                    <!-- 이메일 입력창 -->
+                    <li>
+                        <input type="text" name="email" id="email" placeholder="email">
+                    </li>
+
+                    <!-- 비밀번호 입력창 -->
+                    <li>
+                        <input type="password" name="passsword" id="passsword" placeholder="passsword">
+                    </li>
+
+                    <!-- 아이디 저장 체크박스 및 회원가입 링크 -->
+                    <li>
+                        <input type="checkbox" name="idsave" id="idsave" checked>아이디 저장하기 <br>
+
+                        <span>
+                            <a href="member.html">회원가입</a>
+                        </span>
+                    </li>
+
+                    <!-- 로그인 버튼 -->
+                    <li>
+                        <input type="submit" value="Login">
+                    </li>
+                </ul>
+            </p>
+        </div>
+    </form>
+</body>
+</html>

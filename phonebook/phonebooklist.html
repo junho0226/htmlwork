@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* 
+        frame을 생각하라.
+        줄바꿈이 있는 태그(span 2개를 div로 묶어라)
+        한 라인에 몇 개의 조각으로 이루어져 있는지 확인하라
+        display의 flex, justify-content(세로정렬), flex-direction(column), align-item(가로정렬)
+        */
+        * { border: 1px solid red;}
+        .wrap{
+            display: flex;
+            justify-content: space-between;
+        }
+        .pic>img{
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .content{
+            display: flex;
+            flex-direction: column;
+        }
+        /* 너비를 맞춰야하는 문제 */
+        .pic{width: auto;}
+        .content{width: 80%;}
+        .arrow{width: 10%;}
+
+        /* 
+        이름과 전화번호 태그를 새로 중앙정렬 
+        direction이 컬럼일 때 자동으로 새로 중앙정렬
+        */
+        .content{
+            justify-content: center;
+        }
+        /* 화살표 태그는 새로 가로 중앙정렬 */
+        .arrow{
+            display: flex;
+            flex-direction: column;
+            justify-self: center;
+            align-items: center;
+        }
+        /* 기타설정 : 마진, 패딩을 이용한 간격 조절 */
+        .content{
+            padding-left: 10px;
+        }
+        .content > span{
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="pic"><img src="https://image.fmkorea.com/files/attach/new3/20230530/494354581/3259041673/5821070666/84baeb82204d797d64d2cae5846d444a.png" alt="사진" width="100" height="100"></div>
+        <div class="content"><span>이름</span><span>전화번호</span></div>
+        <div class="arrow"><span>&lt</span></div>
+    </div>
+</body>
+</html>

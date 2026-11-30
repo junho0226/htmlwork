@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            border:1px solid skyblue;
+            letter-spacing: 1px; /*문자사이의 간격 */
+            word-spacing: 3px; /*단어와 단어 사이 간격*/
+            line-height: 2; /*줄과 줄간의 간격 넓어짐 , 중앙정렬할때 많이 사용*/
+            margin-bottom: 20px; /* 문단과 문단사이의 간격 */
+
+           
+            /* 한칸을 넘어갈경우 감싸지않는다. 감싸지 않는다는것은 border를 글자가 넘쳐난다.
+                한박스에 글자가 넘쳐나지않고 줄바꿈 기본값 */
+            white-space: nowrap; /*글자를 감싸서 ,  넘어가는 글자가 고정됨  , 자동 줄바꿈을 하지 않음*/
+            overflow: hidden; /*박스를 넘쳐나는 글을 글이 넘쳐나지않게 숨긴다.영역을 벗어난 내용을 숨김*/
+
+             /* 기사내용에서 제목과 글이 있을경우 제목이 길면
+             넘쳐나는 문제가 발생 */
+
+             text-overflow: ellipsis; /*잘린 글자 끝에 ... 표시*/
+        } 
+    </style>
+</head>
+<body>
+   <div>
+ 죽는날 까지 하늘을 우러러
+
+한점 부끄럼이 없기를
+
+잎새에 이는 바람에도
+
+나는 괴로워 했다.<br>
+
+별을 노래하는 마음으로<br>
+
+모든 죽어가는 것을 사랑해야지<br>
+
+그리고 나에게 주어진 길을<br>
+
+
+걸어가야겠다.
+   </div>
+</body>
+</html>
